@@ -46,7 +46,26 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install buildozer
           python -m pip install Cython==0.29.34
+            - name: Ignore preview Android Build Tools
+        run: |
+          python - <<'PY'
+          import pathlib
+          import buildozer.targets.android as android
 
+          path = pathlib.Path(android.__file__)
+          source = path.read_text()
+
+          old = "build_tools_versions.append(parse(version))"
+          new = """if not parse(version).is_prerelease:
+                      build_tools_versions.append(parse(version))"""
+
+          if old not in source:
+              raise SystemExit("Could not find Build Tools version selector")
+
+          path.write_text(source.replace(old, new, 1))
+          print("Preview Build Tools versions will be ignored.")
+          PY
+          
       - name: Build debug APK
         run: buildozer -v android debug
 
