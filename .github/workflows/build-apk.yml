@@ -37,7 +37,7 @@ jobs:
           sudo apt-get install -y \
             git zip unzip openjdk-17-jdk \
             autoconf automake autopoint gettext \
-            libtool pkg-config zlib1g-dev \
+            libtool libltdl-dev pkg-config zlib1g-dev \
             libncurses5-dev libncursesw5-dev \
             libtinfo6 cmake libffi-dev libssl-dev
 
