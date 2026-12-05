@@ -46,7 +46,8 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install buildozer
           python -m pip install Cython==0.29.34
-            - name: Ignore preview Android Build Tools
+          
+      - name: Ignore preview Android Build Tools
         run: |
           python - <<'PY'
           import pathlib
